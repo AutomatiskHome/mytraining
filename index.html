@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Training – Planen. Laufen. Verstehen.</title>
+<meta name="description" content="Meine persönliche Trainingsplattform auf Basis von OpenAthlete.">
+<meta name="theme-color" content="#123c2d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23146b3c'/%3E%3Cpath d='M9 31l8-10 7 6 11-14' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+/* Ohne externe Schriften oder Skripte, im Stil der RunTimer-Seite */
+:root{color-scheme:light;--ink:#1c1c1e;--muted:#565963;--green:#146b3c;--mint:#eef6f1;--line:#dcdde4}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:1.0625rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:.25em}
+a:focus-visible{outline:3px solid #247aeb;outline-offset:4px}
+h1,h2,h3{line-height:1.12;letter-spacing:-.04em;margin:0;text-wrap:balance}
+h1{font-size:clamp(3rem,6.6vw,5.4rem);font-weight:780;letter-spacing:-.065em}
+h2{font-size:clamp(2rem,4vw,3rem)}h3{font-size:1.35rem}p{margin:0}
+.wrap{width:min(1160px,calc(100% - 2.5rem));margin-inline:auto}
+header{min-height:100px;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:.7rem;font-size:1.45rem;font-weight:750;text-decoration:none;letter-spacing:-.04em}
+header nav{display:flex;gap:1.5rem;font-size:.94rem;font-weight:600}header nav a{text-decoration:none}
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:3rem;align-items:center;padding-block:4rem 5rem}
+.eyebrow{font-size:.875rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase;color:var(--green);margin-bottom:1.1rem}
+.intro{font-size:clamp(1.3rem,2.1vw,1.7rem);font-weight:550;line-height:1.45;margin-top:1.8rem}
+.text{max-width:31rem;margin-top:1.2rem;color:var(--muted)}
+.actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:2rem}
+.button{display:inline-flex;align-items:center;min-height:50px;padding:.8rem 1.4rem;border-radius:100px;font-size:.96rem;font-weight:650;text-decoration:none;border:1px solid transparent}
+.primary{background:var(--green);color:#fff}.primary:hover{background:#0e512d}.secondary{border-color:var(--line)}.secondary:hover{background:var(--mint)}
+.orbit{aspect-ratio:1;border-radius:50%;background:linear-gradient(140deg,#d4ebde,#f7e1d1 42%,#cce2f8 73%,#e8d4ef);display:grid;place-items:center;max-width:500px;width:100%;margin:auto}
+.card{width:78%;background:#fff;border:1px solid #d6d7df;border-radius:28px;box-shadow:0 20px 50px #17182018;padding:1.5rem;transform:rotate(3deg)}
+.card strong{display:block;font-size:1.2rem}.card small{color:var(--muted)}
+.card svg{display:block;width:100%;height:auto;margin-block:1rem}
+.rhythm{display:flex;gap:5px;font-size:.8rem;font-weight:650;text-align:center}.rhythm span{flex:1;padding:.5rem .2rem;border-radius:6px}
+.a{background:#cfe9da;color:#194e2a}.b{background:#f6e0d0;color:#733806}.c{background:#c8e0f7;color:#19466a}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;padding-block:4rem;border-top:1px solid var(--line)}.grid p{margin-top:.8rem;color:var(--muted)}
+.closing{text-align:center;background:var(--mint);border-radius:28px;padding:3.5rem 1.5rem;margin-bottom:4rem}.closing p{margin-top:1.2rem;color:var(--muted)}.closing .actions{justify-content:center}
+footer{border-top:1px solid var(--line);padding-block:2rem;font-size:.9rem;color:var(--muted);display:flex;gap:1.5rem;flex-wrap:wrap}
+@media(max-width:750px){.hero,.grid{grid-template-columns:1fr;gap:2rem}.hero{padding-block:2rem 3rem}.grid{padding-block:2.5rem}.card{width:86%;transform:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <a class="brand" href="./">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#146b3c"/><path d="M9 31l8-10 7 6 11-14" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    My Training
+  </a>
+  <nav aria-label="Hauptnavigation">
+    <a href="https://automatiskhome.github.io/runtimer/">RunTimer</a>
+    <a href="https://mytraining.meistens.net/">Anmelden</a>
+  </nav>
+</header>
+<main>
+  <section class="hero wrap">
+    <div>
+      <p class="eyebrow">Meine Trainingsplattform</p>
+      <h1>Dein Training.<br>Dein Überblick.</h1>
+      <p class="intro">Planen. Laufen. Verstehen.</p>
+      <p class="text">Trainingsplan, Aktivitäten und Auswertung an einem Ort, auf einer selbst betriebenen OpenAthlete-Instanz.</p>
+      <div class="actions">
+        <a class="button primary" href="https://mytraining.meistens.net/">Zur Anmeldung</a>
+        <a class="button secondary" href="https://automatiskhome.github.io/runtimer/">RunTimer entdecken</a>
+      </div>
+    </div>
+    <div class="orbit" aria-hidden="true">
+      <div class="card">
+        <strong>Deine Woche</strong><small>Beispielansicht</small>
+        <svg viewBox="0 0 280 110">
+          <g fill="#cfe9da"><rect x="6" y="60" width="28" height="50" rx="6"/><rect x="86" y="38" width="28" height="72" rx="6"/><rect x="166" y="52" width="28" height="58" rx="6"/></g>
+          <rect x="246" y="12" width="28" height="98" rx="6" fill="#146b3c"/>
+          <g fill="#eef6f1"><rect x="46" y="102" width="28" height="8" rx="4"/><rect x="126" y="102" width="28" height="8" rx="4"/><rect x="206" y="102" width="28" height="8" rx="4"/></g>
+        </svg>
+        <div class="rhythm"><span class="a">Warm-up</span><span class="b">Laufen</span><span class="c">Gehen</span><span class="a">Cool-down</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="grid wrap">
+    <article><h3>Planen</h3><p>Einheiten im Kalender anlegen und die Woche im Blick behalten.</p></article>
+    <article><h3>Übertragen</h3><p>Läufe aus RunTimer in die eigene Instanz importieren.</p></article>
+    <article><h3>Auswerten</h3><p>Umfang, Belastung und Entwicklung über die Zeit verfolgen.</p></article>
+  </section>
+  <section class="closing wrap">
+    <h2>Bereit für die nächste Einheit?</h2>
+    <p>Die Anmeldung erfolgt direkt auf mytraining.meistens.net.</p>
+    <div class="actions"><a class="button primary" href="https://mytraining.meistens.net/">Zur Anmeldung</a></div>
+  </section>
+</main>
+<footer class="wrap">
+  <span>Betrieben mit <a href="https://github.com/openathleteorg/openathlete">OpenAthlete</a> (AGPLv3)</span>
+  <a href="mailto:runtimer@meistens.net">Kontakt</a>
+</footer>
+</body>
+</html>
