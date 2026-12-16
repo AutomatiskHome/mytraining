@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My Training – Planen. Laufen. Verstehen.</title>
-<meta name="description" content="Meine persönliche Trainingsplattform auf Basis von OpenAthlete.">
+<title>My Training – RunTimer-Läufe an einem Ort</title>
+<meta name="description" content="Mit RunTimer laufen und das Training nach My Training hochladen: meine persönliche Trainingsplattform.">
 <meta name="theme-color" content="#123c2d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44'%3E%3Crect width='44' height='44' rx='11' fill='%23146b3c'/%3E%3Cpath d='M9 31l8-10 7 6 11-14' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
@@ -30,14 +30,15 @@ header nav{display:flex;gap:1.5rem;font-size:.94rem;font-weight:600}header nav a
 .primary{background:var(--green);color:#fff}.primary:hover{background:#0e512d}.secondary{border-color:var(--line)}.secondary:hover{background:var(--mint)}
 .orbit{aspect-ratio:1;border-radius:50%;background:linear-gradient(140deg,#d4ebde,#f7e1d1 42%,#cce2f8 73%,#e8d4ef);display:grid;place-items:center;max-width:500px;width:100%;margin:auto}
 .card{width:78%;background:#fff;border:1px solid #d6d7df;border-radius:28px;box-shadow:0 20px 50px #17182018;padding:1.5rem;transform:rotate(3deg)}
-.card strong{display:block;font-size:1.2rem}.card small{color:var(--muted)}
-.card svg{display:block;width:100%;height:auto;margin-block:1rem}
-.rhythm{display:flex;gap:5px;font-size:.8rem;font-weight:650;text-align:center}.rhythm span{flex:1;padding:.5rem .2rem;border-radius:6px}
 .a{background:#cfe9da;color:#194e2a}.b{background:#f6e0d0;color:#733806}.c{background:#c8e0f7;color:#19466a}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;padding-block:4rem;border-top:1px solid var(--line)}.grid p{margin-top:.8rem;color:var(--muted)}
+.upload{padding-block:4rem;border-top:1px solid var(--line);scroll-margin-top:1rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:3rem;margin-top:2.5rem}
+.num{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;font-weight:750;margin-bottom:1rem}
+.flow{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+.flow img{width:45%;height:auto;border-radius:18%;border:6px solid #232b25;background:#000}
+.arrow{color:var(--green);font-size:1.4rem;line-height:1}.step{width:100%;padding:.6rem;border-radius:10px;font-weight:650;font-size:.95rem}.grid p{margin-top:.8rem;color:var(--muted)}
 .closing{text-align:center;background:var(--mint);border-radius:28px;padding:3.5rem 1.5rem;margin-bottom:4rem}.closing p{margin-top:1.2rem;color:var(--muted)}.closing .actions{justify-content:center}
 footer{border-top:1px solid var(--line);padding-block:2rem;font-size:.9rem;color:var(--muted);display:flex;gap:1.5rem;flex-wrap:wrap}
-@media(max-width:750px){.hero,.grid{grid-template-columns:1fr;gap:2rem}.hero{padding-block:2rem 3rem}.grid{padding-block:2.5rem}.card{width:86%;transform:none}}
+@media(max-width:750px){.hero,.grid{grid-template-columns:1fr;gap:2rem}.hero{padding-block:2rem 3rem}.upload{padding-block:2.5rem}.card{width:86%;transform:none}}
 </style>
 </head>
 <body>
@@ -55,30 +56,32 @@ footer{border-top:1px solid var(--line);padding-block:2rem;font-size:.9rem;color
   <section class="hero wrap">
     <div>
       <p class="eyebrow">Meine Trainingsplattform</p>
-      <h1>Dein Training.<br>Dein Überblick.</h1>
-      <p class="intro">Planen. Laufen. Verstehen.</p>
-      <p class="text">Trainingsplan, Aktivitäten und Auswertung an einem Ort, auf einer selbst betriebenen OpenAthlete-Instanz.</p>
+      <h1>Gelaufen.<br>Hochgeladen.</h1>
+      <p class="intro">Von RunTimer direkt nach My Training.</p>
+      <p class="text">Trainiere mit Apple Watch und RunTimer. Dein iPhone lädt den Lauf in deine eigene Trainingsplattform, wo du ihn auswertest.</p>
       <div class="actions">
         <a class="button primary" href="https://mytraining.meistens.net/">Zur Anmeldung</a>
-        <a class="button secondary" href="https://automatiskhome.github.io/runtimer/">RunTimer entdecken</a>
+        <a class="button secondary" href="#upload">So funktioniert der Upload</a>
       </div>
     </div>
-    <div class="orbit" aria-hidden="true">
-      <div class="card">
-        <strong>Deine Woche</strong><small>Beispielansicht</small>
-        <svg viewBox="0 0 280 110">
-          <g fill="#cfe9da"><rect x="6" y="60" width="28" height="50" rx="6"/><rect x="86" y="38" width="28" height="72" rx="6"/><rect x="166" y="52" width="28" height="58" rx="6"/></g>
-          <rect x="246" y="12" width="28" height="98" rx="6" fill="#146b3c"/>
-          <g fill="#eef6f1"><rect x="46" y="102" width="28" height="8" rx="4"/><rect x="126" y="102" width="28" height="8" rx="4"/><rect x="206" y="102" width="28" height="8" rx="4"/></g>
-        </svg>
-        <div class="rhythm"><span class="a">Warm-up</span><span class="b">Laufen</span><span class="c">Gehen</span><span class="a">Cool-down</span></div>
+    <div class="orbit">
+      <div class="card flow">
+        <img src="https://automatiskhome.github.io/runtimer/images/current-watch/watch-zusammenfassung.png" width="416" height="496" alt="Trainingszusammenfassung von RunTimer auf der Apple Watch">
+        <span class="arrow" aria-hidden="true">↓</span>
+        <span class="step b">RunTimer auf dem iPhone</span>
+        <span class="arrow" aria-hidden="true">↓</span>
+        <span class="step a">Hochgeladen nach My Training</span>
       </div>
     </div>
   </section>
-  <section class="grid wrap">
-    <article><h3>Planen</h3><p>Einheiten im Kalender anlegen und die Woche im Blick behalten.</p></article>
-    <article><h3>Übertragen</h3><p>Läufe aus RunTimer in die eigene Instanz importieren.</p></article>
-    <article><h3>Auswerten</h3><p>Umfang, Belastung und Entwicklung über die Zeit verfolgen.</p></article>
+  <section class="upload wrap" id="upload" aria-labelledby="upload-title">
+    <p class="eyebrow">RunTimer + My Training</p>
+    <h2 id="upload-title">Dein Lauf findet seinen Platz.</h2>
+    <div class="grid">
+      <article><span class="num">1</span><h3>Einmal verbinden</h3><p>In RunTimer die Verbindung zu deiner Instanz herstellen und die Anmeldung bestätigen. RunTimer erhält dabei die Berechtigung, Aktivitäten zu importieren.</p></article>
+      <article><span class="num">2</span><h3>Loslaufen</h3><p>Lauf- und Gehintervalle mit der Apple Watch absolvieren. Das iPhone kann zu Hause bleiben.</p></article>
+      <article><span class="num">3</span><h3>Hochladen und auswerten</h3><p>Das Training gelangt über dein iPhone nach My Training und steht dort für die Auswertung bereit.</p></article>
+    </div>
   </section>
   <section class="closing wrap">
     <h2>Bereit für die nächste Einheit?</h2>
